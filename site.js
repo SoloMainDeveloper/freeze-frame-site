@@ -34,6 +34,8 @@ for (const [id, build] of Object.entries(builds)) {
   const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   icon.setAttribute("aria-hidden", "true");
   icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("width", "20");
+  icon.setAttribute("height", "20");
   const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
   path.setAttribute("d", "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4");
   icon.append(path);
@@ -43,19 +45,19 @@ for (const [id, build] of Object.entries(builds)) {
 
 const shots = [
   {
-    file: "game-editor.png",
+    file: "game-editor.png?v=68660dcd135f",
     title: "Редактор ведущего",
     caption: "Ведущий заранее загружает фотографии, выбирает фрагменты и вписывает ответы.",
     alt: "Редактор со списком фотографий, рамками фрагментов и полями ответов",
   },
   {
-    file: "game-music.png",
+    file: "game-music.png?v=72b28ade960f",
     title: "Настройте музыку",
     caption: "Соберите плейлист, прослушайте композиции и расставьте их в нужном порядке.",
     alt: "Вкладка «Музыка» со списком композиций и проигрывателем",
   },
   {
-    file: "game-themes.png",
+    file: "game-themes.png?v=4fd39155b381",
     title: "Темы оформления",
     caption: "Выберите одну из шести тем и посмотрите, как она будет выглядеть на экране гостей.",
     alt: "Шесть тем экрана гостей и предпросмотр раунда в теме «Кинопремьера»",
@@ -73,7 +75,7 @@ const shots = [
     alt: "Свадебная фотография целиком и четыре угаданных ответа с очками",
   },
   {
-    file: "game-host.png",
+    file: "game-host.png?v=dbecbd135d32",
     phone: true,
     title: "Пульт ведущего",
     caption: "С телефона ведущий управляет раундом, отмечает верные ответы и начисляет очки командам.",
@@ -86,7 +88,7 @@ const shots = [
     alt: "Экран итогов с пьедесталом, очками участников и конфетти",
   },
   {
-    file: "game-slideshow.png",
+    file: "game-slideshow.png?v=bb7cf768839e",
     title: "Слайд-шоу с музыкой",
     caption: "Выберите фотографии, длительность показа и музыку. После итогов ведущий запускает слайд-шоу с пульта.",
     alt: "Настройки слайд-шоу с выбором фотографий, длительности, музыки и повтора",
