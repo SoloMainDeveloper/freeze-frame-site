@@ -3,15 +3,18 @@
 const builds = {
   windows: {
     url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.1.0/StopKadr-Setup-1.1.0.exe",
-    label: "Скачать для Windows x64",
+    label: "Windows x64",
+    description: "Установщик · EXE",
   },
   "mac-arm": {
     url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.1.0/StopKadr-1.1.0-macos-arm64.dmg",
-    label: "Скачать для Apple Silicon",
+    label: "Apple Silicon",
+    description: "Образ диска · DMG",
   },
   "mac-intel": {
     url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.1.0/StopKadr-1.1.0-macos-intel.dmg",
-    label: "Скачать для Intel",
+    label: "Intel",
+    description: "Образ диска · DMG",
   },
 };
 
@@ -19,9 +22,22 @@ for (const [id, build] of Object.entries(builds)) {
   if (!build || !build.url.startsWith("https://")) continue;
   const slot = document.querySelector(`[data-build="${id}"]`);
   const link = document.createElement("a");
-  link.className = "button button--primary";
+  link.className = "build__link";
   link.href = build.url;
-  link.textContent = build.label;
+  link.setAttribute("aria-label", `Скачать для ${build.label}`);
+  const copy = document.createElement("span");
+  const title = document.createElement("strong");
+  title.textContent = build.label;
+  const details = document.createElement("small");
+  details.textContent = build.description;
+  copy.append(title, details);
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  path.setAttribute("d", "M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4");
+  icon.append(path);
+  link.append(copy, icon);
   slot.replaceChildren(link);
 }
 
@@ -33,10 +49,16 @@ const shots = [
     alt: "Редактор со списком фотографий, рамками фрагментов и полями ответов",
   },
   {
+    file: "game-music.png",
+    title: "Настройте музыку",
+    caption: "Соберите плейлист, прослушайте композиции и расставьте их в нужном порядке.",
+    alt: "Вкладка «Музыка» со списком композиций и проигрывателем",
+  },
+  {
     file: "game-themes.png",
     title: "Темы оформления",
-    caption: "Выберите оформление экрана гостей под событие. Доступны «Вечер», «Праздник», «Ретро» и «Новый год».",
-    alt: "Настройки очков и четыре варианта оформления экрана гостей",
+    caption: "Выберите одну из шести тем и посмотрите, как она будет выглядеть на экране гостей.",
+    alt: "Шесть тем экрана гостей и предпросмотр раунда в теме «Кинопремьера»",
   },
   {
     file: "wedding-first.png",
@@ -51,11 +73,11 @@ const shots = [
     alt: "Свадебная фотография целиком и четыре угаданных ответа с очками",
   },
   {
-    file: "kayak-host.jpg",
+    file: "game-host.png",
+    phone: true,
     title: "Пульт ведущего",
     caption: "С телефона ведущий управляет раундом, отмечает верные ответы и начисляет очки командам.",
     alt: "Пульт в браузере телефона с этапами раунда и ответами команд",
-    portrait: true,
   },
   {
     file: "game-results.png",
@@ -75,6 +97,20 @@ const choices = [...document.querySelectorAll("[data-shot]")];
 const featureImage = document.querySelector("[data-feature-image]");
 const featureTitle = document.querySelector("[data-feature-title]");
 const featureCaption = document.querySelector("[data-feature-caption]");
+// Reserve the tallest caption at the current width, including at browser zoom.
+const captionSizes = document.createDocumentFragment();
+for (const shot of shots) {
+  const size = document.createElement("div");
+  size.className = "showcase__copy-size";
+  size.setAttribute("aria-hidden", "true");
+  const title = document.createElement("strong");
+  title.textContent = shot.title;
+  const caption = document.createElement("span");
+  caption.textContent = shot.caption;
+  size.append(title, document.createElement("br"), caption);
+  captionSizes.append(size);
+}
+featureCaption.parentElement.parentElement.append(captionSizes);
 const viewer = document.querySelector("#photo-viewer");
 const viewerImage = viewer.querySelector("[data-viewer-image]");
 const viewerTitle = viewer.querySelector("[data-viewer-title]");
@@ -86,17 +122,25 @@ function selectShot(index) {
   const src = "./assets/" + shot.file;
   featureImage.src = src;
   featureImage.alt = shot.alt;
-  featureImage.classList.toggle("is-portrait", Boolean(shot.portrait));
+  featureImage.closest(".shot-device").toggleAttribute("data-phone", Boolean(shot.phone));
   featureTitle.textContent = shot.title;
   featureCaption.textContent = shot.caption;
   viewerTitle.textContent = shot.title;
   if (viewer.open) {
     viewerImage.src = src;
     viewerImage.alt = shot.alt;
+    viewerImage.closest(".shot-device").toggleAttribute("data-phone", Boolean(shot.phone));
   }
   for (const choice of choices) {
     choice.setAttribute("aria-pressed", String(Number(choice.dataset.shot) === current));
   }
+  // Reveal the active thumbnail in the mobile rail without scrolling the page.
+  const selected = choices[current];
+  const rail = selected.parentElement;
+  const itemRect = selected.getBoundingClientRect();
+  const railRect = rail.getBoundingClientRect();
+  if (itemRect.left < railRect.left) rail.scrollLeft += itemRect.left - railRect.left;
+  else if (itemRect.right > railRect.right) rail.scrollLeft += itemRect.right - railRect.right;
 }
 
 for (const choice of choices) {
@@ -115,7 +159,10 @@ for (const button of viewer.querySelectorAll("[data-step]")) {
   button.addEventListener("click", () => selectShot(current + Number(button.dataset.step)));
 }
 viewer.addEventListener("click", (event) => {
-  if (event.target === viewer) viewer.close();
+  if (event.target !== viewer) return;
+  const bounds = viewer.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) viewer.close();
 });
 viewer.addEventListener("keydown", (event) => {
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
@@ -123,3 +170,23 @@ viewer.addEventListener("keydown", (event) => {
     selectShot(current + (event.key === "ArrowLeft" ? -1 : 1));
   }
 });
+
+const sectionJump = document.querySelector("[data-section-jump]");
+const sections = ["game", "events", "download", "guide"].map(id => document.getElementById(id));
+
+function updateSectionJump() {
+  const page = document.scrollingElement;
+  const nearBottom = page.scrollHeight - page.clientHeight - page.scrollTop <= 24;
+  const next = nearBottom ? null : sections.find(section => section.getBoundingClientRect().top > 12);
+  const target = next ? "#" + next.id : "#page-top";
+  if (sectionJump.getAttribute("href") === target) return;
+  sectionJump.setAttribute("href", target);
+  sectionJump.toggleAttribute("data-up", !next);
+  const label = next ? next.querySelector(".eyebrow").textContent : null;
+  sectionJump.setAttribute("aria-label", label ? `Перейти к разделу «${label}»` : "Вернуться к началу страницы");
+}
+
+window.addEventListener("scroll", updateSectionJump, { passive: true });
+window.addEventListener("resize", updateSectionJump);
+window.addEventListener("pageshow", updateSectionJump);
+updateSectionJump();
