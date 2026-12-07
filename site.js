@@ -2,15 +2,15 @@
 
 const builds = {
   windows: {
-    url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.0.0/StopKadr-Setup-1.0.0.exe",
+    url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.1.0/StopKadr-Setup-1.1.0.exe",
     label: "Скачать для Windows x64",
   },
   "mac-arm": {
-    url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.0.0/StopKadr-1.0.0-macos-arm64.dmg",
+    url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.1.0/StopKadr-1.1.0-macos-arm64.dmg",
     label: "Скачать для Apple Silicon",
   },
   "mac-intel": {
-    url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.0.0/StopKadr-1.0.0-macos-intel.dmg",
+    url: "https://github.com/SoloMainDeveloper/freeze-frame-site/releases/download/v1.1.0/StopKadr-1.1.0-macos-intel.dmg",
     label: "Скачать для Intel",
   },
 };
