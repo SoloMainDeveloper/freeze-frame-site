@@ -125,8 +125,9 @@ figcaption { display: flex; justify-content: space-between; gap: .75rem; padding
   inset-block-end: calc(max(.75rem, env(safe-area-inset-bottom)) + 15px);
   width: clamp(3rem, 4vw, 3.25rem); aspect-ratio: 1; display: grid; place-items: center;
   border: 1px solid #87976f; border-radius: 50%; background: #1b2b20; color: var(--green);
-  box-shadow: 0 4px 16px #0004; text-decoration: none;
+  box-shadow: 0 4px 16px #0004; padding: 0; cursor: pointer;
 }
+.section-jump[hidden] { display: none; }
 .section-jump:hover { border-color: var(--green); background: #283a2d; }
 .section-jump svg { width: 1.5rem; height: 1.5rem; }
 .section-jump[data-up] svg { transform: rotate(180deg); }

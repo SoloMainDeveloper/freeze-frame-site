@@ -176,18 +176,26 @@ viewer.addEventListener("keydown", (event) => {
 const sectionJump = document.querySelector("[data-section-jump]");
 const sections = ["game", "events", "download", "guide"].map(id => document.getElementById(id));
 
+let jumpTarget;
+
 function updateSectionJump() {
   const page = document.scrollingElement;
   const nearBottom = page.scrollHeight - page.clientHeight - page.scrollTop <= 24;
   const next = nearBottom ? null : sections.find(section => section.getBoundingClientRect().top > 12);
   const target = next ? "#" + next.id : "#page-top";
-  if (sectionJump.getAttribute("href") === target) return;
-  sectionJump.setAttribute("href", target);
+  if (jumpTarget === target) return;
+  jumpTarget = target;
   sectionJump.toggleAttribute("data-up", !next);
   const label = next ? next.querySelector(".eyebrow").textContent : null;
   sectionJump.setAttribute("aria-label", label ? `Перейти к разделу «${label}»` : "Вернуться к началу страницы");
 }
 
+sectionJump.addEventListener("click", () => {
+  updateSectionJump();
+  if (location.hash === jumpTarget) document.getElementById(jumpTarget.slice(1)).scrollIntoView();
+  else location.hash = jumpTarget;
+});
+sectionJump.hidden = false;
 window.addEventListener("scroll", updateSectionJump, { passive: true });
 window.addEventListener("resize", updateSectionJump);
 window.addEventListener("pageshow", updateSectionJump);
