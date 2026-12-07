@@ -122,7 +122,7 @@ figcaption { display: flex; justify-content: space-between; gap: .75rem; padding
 .section-jump {
   position: fixed; z-index: 1;
   inset-inline-start: max(.6rem, calc((100% - 78rem) * .2), env(safe-area-inset-left));
-  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+  inset-block-end: calc(max(.75rem, env(safe-area-inset-bottom)) + 15px);
   width: clamp(3rem, 4vw, 3.25rem); aspect-ratio: 1; display: grid; place-items: center;
   border: 1px solid #87976f; border-radius: 50%; background: #1b2b20; color: var(--green);
   box-shadow: 0 4px 16px #0004; text-decoration: none;
